@@ -6,6 +6,21 @@ from datetime import datetime
 
 TASK_FILE = "task.json"
 
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python task_tracker <command>")
+        return
+
+    command = sys.argv[1]
+
+    if command == "add":
+        if len(sys.argv) < 3:
+            print("Add command description")
+            return
+        description = sys.argv[2]
+        add_task(description)
+
+
 
 def load_tasks():
     if not os.path.exists(TASK_FILE):
@@ -17,7 +32,7 @@ def load_tasks():
 
     return task
 
-def seve_tasks(tasks):
+def save_tasks(tasks):
     with open(TASK_FILE, "w", encoding="utf-8") as file:
         json.dump(tasks, file, indent=4, ensure_ascii=False)
 
@@ -38,8 +53,10 @@ def add_task(description):
     }
 
     tasks.append(new_task)
-    seve_tasks(tasks)
+    save_tasks(tasks)
 
     print(f"Task added succesfully (ID: {new_id})")
 
-add_task("Upiec ciasteczka")
+
+if __name__ == "__main__":
+    main()
