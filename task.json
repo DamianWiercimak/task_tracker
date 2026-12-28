@@ -33,5 +33,19 @@
         "status": "todo",
         "createdAt": "2026-12-27T08:00:00",
         "updatedAt": "2026-12-27T08:00:00"
+    },
+    {
+        "id": 6,
+        "description": "Kupic mleko",
+        "status": "todo",
+        "createdAt": "2026-12-28T20:07:01",
+        "updatedAt": "2026-12-28T20:07:01"
+    },
+    {
+        "id": 7,
+        "description": "Upiec ciasteczka",
+        "status": "todo",
+        "createdAt": "2026-12-28T20:07:29",
+        "updatedAt": "2026-12-28T20:07:29"
     }
 ]
