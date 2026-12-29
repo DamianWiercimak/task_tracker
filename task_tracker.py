@@ -1,26 +1,8 @@
 import json
 import os
-import sys
-from asyncio import current_task
 from datetime import datetime
 
 TASK_FILE = "task.json"
-
-def main():
-    if len(sys.argv) < 2:
-        print("Usage: python task_tracker <command>")
-        return
-
-    command = sys.argv[1]
-
-    if command == "add":
-        if len(sys.argv) < 3:
-            print("Add command description")
-            return
-        description = sys.argv[2]
-        add_task(description)
-
-
 
 def load_tasks():
     if not os.path.exists(TASK_FILE):
@@ -57,6 +39,31 @@ def add_task(description):
 
     print(f"Task added succesfully (ID: {new_id})")
 
+def mark_in_progress(id):
+    tasks = load_tasks()
+    for task in tasks:
+        if task["id"] == id:
+            task["status"] = "in-progress"
+            task["updatedAt"] = datetime.now().isoformat(timespec="seconds")
+    save_tasks(tasks)
 
-if __name__ == "__main__":
-    main()
+def mark_done(id):
+    tasks = load_tasks()
+    for task in tasks:
+        if task["id"] == id:
+            task["status"] = "done"
+            task["updatedAt"] = datetime.now().isoformat(timespec="seconds")
+    save_tasks(tasks)
+
+def update(id, description):
+    tasks = load_tasks()
+    for task in tasks:
+        if task["id"] == id:
+            task["description"] = description
+            task["updatedAt"] = datetime.now().isoformat(timespec="seconds")
+
+    save_tasks(tasks)
+
+
+
+
