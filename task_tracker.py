@@ -1,5 +1,6 @@
 import json
 import os
+from ctypes.wintypes import tagSIZE
 from datetime import datetime
 
 TASK_FILE = "task.json"
@@ -64,6 +65,12 @@ def update(id, description):
 
     save_tasks(tasks)
 
+def delete(id):
+    tasks = load_tasks()
+    tasks = [task for task in tasks if task["id"] != id]
+    save_tasks(tasks)
 
-
-
+def list_tasks(status):
+    tasks = load_tasks()
+    listed_tasks = [task for task in tasks if task["status"] == status]
+    print(listed_tasks)

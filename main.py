@@ -1,6 +1,5 @@
-import os
 import sys
-from task_tracker import add_task, mark_in_progress, mark_done, update
+from task_tracker import add_task, mark_in_progress, mark_done, update, delete, list_tasks
 
 
 def main():
@@ -36,12 +35,28 @@ def main():
 
     if command == "update":
         if len(sys.argv) < 4:
-            print("Usage: python task_tracker update <id> <description>")
+            print("Usage: python main.py update <id> <description>")
             return
 
         id = int(sys.argv[2])
         description = sys.argv[3]
         update(id, description)
+
+    if command == "delete":
+        if len(sys.argv) < 3:
+            print("Usage: python main.py update <id>")
+            return
+        id = int(sys.argv[2])
+        delete(id)
+
+    if command == "list":
+        if len(sys.argv) < 3:
+            print("Usage: python main.py update <status>")
+            return
+        status = sys.argv[2]
+        list_tasks(status)
+
+
 
 if __name__ == "__main__":
     main()
